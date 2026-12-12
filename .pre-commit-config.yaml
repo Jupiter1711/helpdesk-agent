@@ -1,0 +1,32 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: no-env-file
+        name: khong commit file .env
+        language: fail
+        entry: "File .env chua key that, khong duoc commit. Go ra bang: git rm --cached .env"
+        files: (^|/)\.env$
+      - id: no-api-key
+        name: khong co key API trong code
+        language: pygrep
+        entry: "sk-[A-Za-z0-9_-]{20,}"

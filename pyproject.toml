@@ -1,0 +1,25 @@
+# Cấu hình công cụ của dự án. Dự án không đóng gói thành thư viện nên không có [build-system].
+# Cấu hình pytest vẫn nằm ở pytest.ini.
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"  # Python thấp nhất dự án hỗ trợ (máy dev đang dùng 3.11)
+
+[tool.ruff.lint]
+# Bật nhóm bắt lỗi thật trước, rồi tới nhóm giữ cách viết thống nhất.
+select = [
+    "F",                # Pyflakes: import thừa, biến không dùng, tên chưa định nghĩa
+    "E4", "E7", "E9",   # pycodestyle: lỗi import, câu lệnh, cú pháp
+    "W",                # khoảng trắng thừa
+    "B",                # flake8-bugbear: các mẫu code dễ sinh bug
+    "I",                # sắp xếp import (thay isort)
+    "UP",               # pyupgrade: dùng cú pháp của Python 3.11
+    "SIM",              # viết gọn if, with, return
+    "C4",               # comprehension gọn hơn
+    "RUF",              # luật riêng của ruff
+]
+# Không bật E501 (dòng quá dài): ruff format tự ngắt dòng code, chỉ còn vài chuỗi prompt tiếng Việt
+# là dài hơn 120 ký tự, và cắt chúng ra chỉ làm prompt khó đọc hơn.
+
+[tool.ruff.lint.isort]
+known-first-party = ["helpdesk"]
