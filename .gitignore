@@ -1,0 +1,10 @@
+.venv/
+venv/
+env/
+__pycache__/
+.pytest_cache/
+.env
+
+state/
+runs/state-*/
+runs/trace.jsonl
