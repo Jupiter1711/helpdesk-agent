@@ -1,0 +1,74 @@
+[
+  {
+    "id": "DK1024",
+    "student_name": "Nguyễn Minh Khang",
+    "grade": 9,
+    "parent_name": "Nguyễn Thị Hoa",
+    "phone": "0901234567",
+    "class_id": "TOAN9-C1",
+    "status": "studying",
+    "registered_at": "2026-08-15",
+    "outstanding_vnd": 0,
+    "note": ""
+  },
+  {
+    "id": "DK1025",
+    "student_name": "Trần Bảo Ngọc",
+    "grade": 6,
+    "parent_name": "Trần Quốc Bảo",
+    "phone": "0912345678",
+    "class_id": "TOAN6-C1",
+    "status": "waitlist",
+    "registered_at": "2026-12-08",
+    "outstanding_vnd": 0,
+    "note": "Lớp TOAN6-C1 đã đủ 15 học sinh; đang chờ có chỗ trống hoặc mở lớp mới."
+  },
+  {
+    "id": "DK1026",
+    "student_name": "Nguyễn Minh Anh",
+    "grade": 7,
+    "parent_name": "Nguyễn Thị Hoa",
+    "phone": "0901234567",
+    "class_id": "TOAN7-T1",
+    "status": "studying",
+    "registered_at": "2026-09-01",
+    "outstanding_vnd": 1300000,
+    "note": "Chưa đóng học phí tháng 12/2026."
+  },
+  {
+    "id": "DK1027",
+    "student_name": "Lê Gia Huy",
+    "grade": 12,
+    "parent_name": "Lê Văn Hùng",
+    "phone": "0987654321",
+    "class_id": "TOAN12-T1",
+    "status": "paused",
+    "registered_at": "2026-08-20",
+    "outstanding_vnd": 0,
+    "note": "Bảo lưu từ 2026-12-01 đến 2027-01-15 theo đề nghị của phụ huynh."
+  },
+  {
+    "id": "DK1028",
+    "student_name": "Phạm Thu Hà",
+    "grade": 10,
+    "parent_name": "Phạm Minh Tuấn",
+    "phone": "0938765432",
+    "class_id": "TOAN10-C1",
+    "status": "trial",
+    "registered_at": "2026-12-10",
+    "outstanding_vnd": 0,
+    "note": "Học thử buổi 2026-12-16. Lớp đang đủ sĩ số; nếu học chính thức sẽ vào danh sách chờ."
+  },
+  {
+    "id": "DK1029",
+    "student_name": "Võ Đức Tài",
+    "grade": 8,
+    "parent_name": "Võ Văn Long",
+    "phone": "0976543210",
+    "class_id": "TOAN8-C1",
+    "status": "stopped",
+    "registered_at": "2026-09-02",
+    "outstanding_vnd": 0,
+    "note": "Đã nghỉ từ 2026-11-30; học phí đã quyết toán."
+  }
+]
