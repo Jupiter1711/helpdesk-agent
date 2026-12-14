@@ -142,3 +142,16 @@ python -m pytest -q
 ```
 
 `ruff` kiểm tra và định dạng code, `pre-commit` chạy nó trước mỗi commit, và CI trên GitHub chạy lại lint và test.
+
+## Chạy 3 câu hỏi mẫu
+
+```powershell
+python scripts/run_samples.py
+```
+
+Script hỏi model thật 3 câu và lưu toàn bộ trace vào `runs/buoi1.txt`:
+
+1. Đơn `DK1026` còn nợ học phí không: tra đơn rồi trả lời.
+2. Lớp Toán 9 chuyên còn chỗ không: tra lớp rồi trả lời.
+3. Đơn `DK1025` đăng ký lớp nào, lớp thường cùng khối còn chỗ không, với ngân sách chỉ 2 bước:
+   câu này cần tra đơn, tra lớp rồi mới trả lời được, nên agent dừng vì hết ngân sách và báo rõ là chưa xong.

@@ -1,0 +1,40 @@
+Helpdesk Agent: Trung tâm Toán Hằng Số
+Model: Qwen-27B qua https://api-fit.hcmus.edu.vn/v1
+Chạy lúc: 2026-12-14 19:02 +0700
+
+=== Câu 1 (ngân sách 6 bước) ===
+Khách: Chào trung tâm, đơn DK1026 của cháu Minh Anh còn nợ học phí không ạ?
+  phân loại: {"intent":"order_status","order_id":"DK1026","phone":null}
+  bước 1: lookup_order({"order_id": "DK1026"}) -> ok
+  bước 2: trả lời
+Trợ lý: Chào chị Hoa,
+
+Đơn DK1026 của cháu Nguyễn Minh Anh hiện còn nợ **1.300.000đ** (học phí tháng 12/2026).
+
+Cháu đang học lớp **Toán 7 thường (TOAN7-T1)**, học thứ 3 và thứ 6, 18:00–19:30, cô Lê Thu Trang phụ trách.
+
+Chị vui lòng sắp xếp đóng học phí để cháu không bị gián đoạn học tập nhé. Nếu cần hỗ trợ thêm, chị cứ nhắn lại ạ.
+Kết thúc: done, 2 bước, 1 lần gọi tool
+
+=== Câu 2 (ngân sách 6 bước) ===
+Khách: Lớp Toán 9 chuyên bên mình còn chỗ không, học phí một tháng bao nhiêu vậy?
+  phân loại: {"intent":"class_availability","order_id":null,"phone":null}
+  bước 1: check_class_availability({"grade": 9, "track": "chuyen"}) -> ok
+  bước 2: trả lời
+Trợ lý: Dạ, lớp Toán 9 chuyên hiện còn **1 chỗ** trống ạ.
+
+- **Lịch học:** Thứ 4 và Chủ nhật, 18:00–20:00
+- **Giáo viên:** Thầy Đỗ Quang Minh
+- **Học phí:** 2.500.000đ/tháng
+
+Chị cần em hỗ trợ thêm gì không ạ?
+Kết thúc: done, 2 bước, 1 lần gọi tool
+
+=== Câu 3 (ngân sách 2 bước) ===
+Khách: Đơn DK1025 của bé Ngọc đăng ký lớp nào? Nếu lớp đó đầy thì lớp thường cùng khối còn chỗ không?
+  phân loại: {"intent":"class_availability","order_id":"DK1025","phone":null}
+  bước 1: lookup_order({"order_id": "DK1025"}) -> ok
+  bước 2: check_class_availability({"grade": 6, "track": "thuong"}) -> ok
+  dừng: budget (đã dùng hết 2 bước)
+Trợ lý: Xin lỗi anh/chị, trợ lý chưa trả lời xong câu hỏi này trong số bước cho phép. Trung tâm đã chuyển câu hỏi cho nhân viên, nhân viên sẽ liên hệ lại anh/chị sớm.
+Kết thúc: budget, 2 bước, 2 lần gọi tool
