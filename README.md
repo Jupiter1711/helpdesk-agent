@@ -77,15 +77,68 @@ Hai tool của agent chỉ đọc hai file này, không ghi gì.
 | Học sinh đã nghỉ | `DK1029` |
 | Một số điện thoại có hai đơn (hai anh em) | `0901234567`: `DK1024` và `DK1026` |
 
-## Cài đặt môi trường phát triển
+## Cách agent trả lời
+
+1. **Phân loại ý định** (`helpdesk/schemas.py`, `helpdesk/classifier.py`).
+   Model trả một JSON gồm `intent`, `order_id`, `phone`; Pydantic kiểm tra JSON đó.
+   Sai thì model được gửi lại đúng tên field bị lỗi kèm schema, tối đa 3 lần thử.
+2. **Chuyển nhân viên** nếu ý định không phải `order_status` hay `class_availability`.
+3. **Vòng lặp** (`helpdesk/agent.py`): model đề xuất gọi tool; harness kiểm tra tên tool có trong danh sách cho phép,
+   thực thi (`helpdesk/tools.py`) rồi gửi kết quả lại cho model, cho tới khi model trả lời.
+
+Hai tool chỉ đọc:
+
+| Tool | Đề bài gọi là | Tham số |
+| --- | --- | --- |
+| `lookup_order` | Tra đơn hàng | `order_id`, ví dụ `DK1025` |
+| `check_class_availability` | Tra tồn kho (chỗ trống của lớp) | `grade` từ 6 đến 12, `track` là `thuong` hoặc `chuyen` (tuỳ chọn) |
+
+Tool không ném lỗi vào vòng lặp mà trả `{"ok": false, "error": ..., "hint": ...}` để model biết phải làm gì khác.
+
+Điều kiện dừng do harness đếm, không hỏi model "xong chưa":
+
+| Lý do dừng | Khi nào |
+| --- | --- |
+| `done` | Model trả lời mà không gọi tool nữa |
+| `budget` | Hết số bước cho phép (mặc định 6) |
+| `loop` | Bộ phát hiện lặp thấy agent quay vòng |
+| `model_error` | Không gọi được model, hoặc model trả về rỗng |
+| `unsupported` | Ý định chưa được hỗ trợ, chuyển nhân viên ngay |
+
+Bộ phát hiện lặp theo dõi ba tín hiệu: cùng tool và cùng tham số lặp lại lần thứ 3,
+tham số khác nhau nhưng kết quả giống hệt nhau 3 lần, và 3 lỗi tool liên tiếp.
+Mọi lần dừng khác `done` đều nói rõ với khách là chưa trả lời xong và đã chuyển cho nhân viên.
+
+## Cài đặt và chạy
 
 Cần Python 3.11 trở lên. Trên Windows:
 
 ```powershell
 python -m venv venv
 venv\Scripts\activate
-pip install -r requirements-dev.txt
+pip install -r requirements.txt -r requirements-dev.txt
 pre-commit install
 ```
 
-`ruff` kiểm tra và định dạng code, `pre-commit` chạy nó trước mỗi commit, và CI trên GitHub chạy lại các bước này.
+Agent dùng model `Qwen-27B` qua API FIT-AI (tương thích OpenAI). Tạo file `.env` ở thư mục gốc với một dòng:
+
+```text
+FITAI_API_KEY=<key của bạn>
+```
+
+File `.env` đã nằm trong `.gitignore`, và pre-commit chặn mọi commit có file này.
+
+Hỏi agent một câu:
+
+```powershell
+python -m helpdesk "Đơn DK1025 của bé Ngọc đã xếp lớp chưa ạ?"
+python -m helpdesk "Lớp Toán 9 chuyên còn chỗ không?" --budget 2
+```
+
+Chạy test (không cần key, dùng model giả lập):
+
+```powershell
+python -m pytest -q
+```
+
+`ruff` kiểm tra và định dạng code, `pre-commit` chạy nó trước mỗi commit, và CI trên GitHub chạy lại lint và test.
